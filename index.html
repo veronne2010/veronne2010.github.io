@@ -3,436 +3,331 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nicola (veronne2010) - Studente e sviluppatore. Progetti open source in Python, Shell, Linux e automazione.">
     <title>veronne2010 // developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
             --primary: #00ff88;
-            --primary-glow: rgba(0, 255, 136, 0.3);
+            --primary-glow: rgba(0, 255, 136, 0.28);
             --secondary: #00d9ff;
             --bg-dark: #0a0e27;
             --bg-darker: #050814;
             --glass: rgba(255, 255, 255, 0.05);
             --glass-border: rgba(255, 255, 255, 0.1);
-            --text: #e0e0e0;
-            --text-dim: #888;
+            --text: #e4e7ec;
+            --text-dim: #8a93a5;
         }
-
+        html { scroll-behavior: smooth; }
         body {
             font-family: 'Inter', sans-serif;
             background: var(--bg-darker);
             color: var(--text);
             overflow-x: hidden;
-            position: relative;
+            line-height: 1.5;
         }
-
-        /* Animated Background */
         .bg-animation {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             z-index: 0;
             pointer-events: none;
             overflow: hidden;
         }
-
-        .grid-line {
-            position: absolute;
-            background: linear-gradient(90deg, transparent, var(--primary-glow), transparent);
-            animation: scan 8s linear infinite;
-        }
-
-        .grid-line.horizontal {
-            width: 100%;
-            height: 2px;
-            left: 0;
-        }
-
-        .grid-line.vertical {
-            height: 100%;
-            width: 2px;
-            top: 0;
-        }
-
-        @keyframes scan {
-            0%, 100% { opacity: 0; }
-            50% { opacity: 1; }
-        }
-
         .blob {
             position: absolute;
             border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.3;
-            animation: float 20s ease-in-out infinite;
+            filter: blur(90px);
+            opacity: 0.28;
+            animation: float 22s ease-in-out infinite;
         }
-
-        .blob:nth-child(1) {
-            width: 400px;
-            height: 400px;
-            background: var(--primary);
-            top: 10%;
-            left: 10%;
-            animation-delay: 0s;
-        }
-
-        .blob:nth-child(2) {
-            width: 300px;
-            height: 300px;
-            background: var(--secondary);
-            bottom: 20%;
-            right: 10%;
-            animation-delay: 5s;
-        }
-
+        .blob:nth-child(1) { width: 420px; height: 420px; background: var(--primary); top: 8%; left: 8%; }
+        .blob:nth-child(2) { width: 320px; height: 320px; background: var(--secondary); bottom: 18%; right: 8%; animation-delay: 6s; }
+        .blob:nth-child(3) { width: 220px; height: 220px; background: #7c5cff; top: 55%; left: 55%; animation-delay: 12s; opacity: 0.18; }
         @keyframes float {
             0%, 100% { transform: translate(0, 0) scale(1); }
-            33% { transform: translate(50px, -50px) scale(1.1); }
-            66% { transform: translate(-30px, 30px) scale(0.9); }
+            33% { transform: translate(40px, -40px) scale(1.08); }
+            66% { transform: translate(-30px, 30px) scale(0.94); }
         }
-
-        /* Container */
+        .grid-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, var(--primary-glow), transparent);
+            animation: scan 9s linear infinite;
+        }
+        .grid-line.horizontal { width: 100%; height: 1px; left: 0; }
+        .grid-line.vertical { height: 100%; width: 1px; top: 0; background: linear-gradient(180deg, transparent, rgba(0,217,255,0.18), transparent); }
+        @keyframes scan { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
         .container {
             position: relative;
             z-index: 1;
-            max-width: 1400px;
+            max-width: 1280px;
             margin: 0 auto;
             padding: 2rem;
         }
-
-        /* Header/Terminal Style */
-        header {
-            margin-bottom: 4rem;
-            padding: 2rem 0;
-        }
-
+        header { margin-bottom: 3.5rem; padding: 2rem 0 0; }
         .terminal-header {
             background: var(--glass);
             backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border: 1px solid var(--glass-border);
-            border-radius: 12px;
-            padding: 1rem;
-            font-family: 'JetBrains Mono', monospace;
+            border-radius: 14px;
+            padding: 1.25rem;
         }
-
-        .terminal-bar {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 1rem;
-        }
-
-        .terminal-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-        }
-
+        .terminal-bar { display: flex; gap: 8px; margin-bottom: 1rem; }
+        .terminal-dot { width: 12px; height: 12px; border-radius: 50%; }
         .terminal-dot.red { background: #ff5f56; }
         .terminal-dot.yellow { background: #ffbd2e; }
         .terminal-dot.green { background: #27c93f; }
-
-        .terminal-content {
-            padding: 1rem;
-        }
-
-        .prompt {
-            color: var(--primary);
-            font-weight: 500;
-        }
-
-        .typing {
-            display: inline-block;
-            animation: blink 1s step-end infinite;
-        }
-
-        @keyframes blink {
-            50% { opacity: 0; }
-        }
-
+        .terminal-content { padding: 0.5rem 0.75rem 0.75rem; }
         .ascii-art {
             color: var(--secondary);
-            font-size: 0.7rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
             line-height: 1.2;
-            margin: 1rem 0;
+            margin: 0.5rem 0 1.25rem;
             white-space: pre;
+            overflow-x: auto;
         }
-
+        .prompt { color: var(--primary); font-family: 'JetBrains Mono', monospace; font-weight: 500; }
         h1 {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 2.5rem;
+            font-size: 2.6rem;
             color: var(--primary);
-            margin: 1rem 0;
-            text-shadow: 0 0 20px var(--primary-glow);
+            margin: 0.75rem 0;
+            text-shadow: 0 0 24px var(--primary-glow);
+            letter-spacing: -0.5px;
         }
-
         .tagline {
             font-family: 'JetBrains Mono', monospace;
             color: var(--text-dim);
             margin-bottom: 1.5rem;
+            font-size: 0.98rem;
         }
-
-        /* Navigation */
-        nav {
+        .typing { display: inline-block; animation: blink 1s step-end infinite; color: var(--primary); }
+        @keyframes blink { 50% { opacity: 0; } }
+        .meta {
             display: flex;
-            gap: 1rem;
             flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            color: var(--text-dim);
         }
-
+        .meta span { display: inline-flex; align-items: center; gap: 0.45rem; }
+        .meta .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 8px var(--primary); }
+        nav { display: flex; gap: 0.8rem; flex-wrap: wrap; }
         nav a {
             font-family: 'JetBrains Mono', monospace;
             color: var(--primary);
             text-decoration: none;
-            padding: 0.6rem 1.2rem;
-            background: var(--glass);
+            padding: 0.6rem 1.1rem;
+            background: rgba(0, 255, 136, 0.04);
             backdrop-filter: blur(10px);
             border: 1px solid var(--glass-border);
             border-radius: 6px;
-            transition: all 0.3s;
-            font-size: 0.9rem;
+            transition: all 0.25s;
+            font-size: 0.88rem;
         }
-
         nav a:hover {
             background: var(--primary);
-            color: var(--bg-dark);
+            color: #04110a;
             border-color: var(--primary);
-            box-shadow: 0 0 20px var(--primary-glow);
+            box-shadow: 0 0 22px var(--primary-glow);
             transform: translateY(-2px);
         }
-
-        /* Section Titles */
         .section-title {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 1.8rem;
+            font-size: 1.7rem;
             color: var(--secondary);
-            margin: 3rem 0 2rem;
+            margin: 3rem 0 1.6rem;
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: 0.9rem;
         }
-
-        .section-title::before {
-            content: '>';
-            color: var(--primary);
+        .section-title::before { content: '>'; color: var(--primary); }
+        .section-note {
+            color: var(--text-dim);
+            margin: -0.6rem 0 1.6rem;
+            font-size: 0.95rem;
         }
-
-        /* Glass Cards */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 3rem;
+            gap: 1.4rem;
+            margin-bottom: 2rem;
         }
-
         .glass-card {
             background: var(--glass);
             backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border: 1px solid var(--glass-border);
             border-radius: 16px;
             padding: 1.5rem;
             text-decoration: none;
             color: inherit;
-            transition: all 0.4s;
+            transition: all 0.35s ease;
             position: relative;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 190px;
         }
-
         .glass-card::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, var(--primary-glow), transparent);
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0,255,136,0.12), transparent 55%);
             opacity: 0;
-            transition: opacity 0.4s;
+            transition: opacity 0.35s;
         }
-
-        .glass-card:hover::before {
-            opacity: 1;
-        }
-
+        .glass-card:hover::before { opacity: 1; }
         .glass-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--primary);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4),
-                        0 0 30px var(--primary-glow);
+            transform: translateY(-7px);
+            border-color: rgba(0, 255, 136, 0.55);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(0, 255, 136, 0.12);
         }
-
-        .card-header {
+        .card-top {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
+            justify-content: space-between;
             gap: 1rem;
-            margin-bottom: 1rem;
+            margin-bottom: 0.9rem;
             position: relative;
             z-index: 1;
         }
-
-        .card-icon {
-            width: 60px;
-            height: 60px;
-            border-radius: 12px;
-            border: 2px solid var(--glass-border);
-            padding: 8px;
-            background: var(--glass);
-        }
-
         .card-title {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             color: var(--primary);
-            margin-bottom: 0.3rem;
+            margin-bottom: 0.25rem;
+            word-break: break-word;
         }
-
-        .card-description {
+        .card-lang {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
             color: var(--text-dim);
-            line-height: 1.6;
-            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .status-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            padding: 0.32rem 0.75rem;
+            background: rgba(0, 255, 136, 0.14);
+            color: var(--primary);
+            border: 1px solid rgba(0, 255, 136, 0.35);
+            border-radius: 20px;
+            font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .status-badge.live { background: rgba(0,217,255,0.12); color: var(--secondary); border-color: rgba(0,217,255,0.35); }
+        .status-badge.wip { background: rgba(255, 149, 0, 0.12); color: #ffb347; border-color: rgba(255, 149, 0, 0.35); }
+        .card-description {
+            color: #c7ceda;
+            line-height: 1.7;
+            margin-bottom: 1.1rem;
             position: relative;
             z-index: 1;
+            font-size: 0.94rem;
+            flex-grow: 1;
         }
-
         .card-tags {
             display: flex;
             flex-wrap: wrap;
             gap: 0.5rem;
             position: relative;
             z-index: 1;
+            margin-top: auto;
         }
-
         .tag {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            padding: 0.3rem 0.8rem;
-            background: var(--bg-dark);
+            font-size: 0.72rem;
+            padding: 0.3rem 0.75rem;
+            background: rgba(10, 14, 39, 0.75);
             border: 1px solid var(--glass-border);
             border-radius: 20px;
-            color: var(--secondary);
+            color: #9fdfff;
         }
-
-        .status-badge {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            padding: 0.3rem 0.8rem;
-            background: var(--primary);
-            color: var(--bg-dark);
-            border-radius: 20px;
-            font-weight: 600;
-            z-index: 2;
-        }
-
-        .status-badge.wip {
-            background: #ff9500;
-        }
-
-        /* About Section */
         .about-box {
             background: var(--glass);
             backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border: 1px solid var(--glass-border);
             border-radius: 16px;
             padding: 2rem;
-            margin-bottom: 3rem;
+            margin-bottom: 2rem;
         }
-
-        .about-box p {
-            color: var(--text);
-            line-height: 1.8;
-            margin-bottom: 1rem;
-        }
-
+        .about-box p { color: #d6dbe5; line-height: 1.85; margin-bottom: 1rem; }
+        .about-box p:last-of-type { margin-bottom: 0; }
         .tech-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-            gap: 1rem;
+            gap: 0.9rem;
             margin-top: 1.5rem;
         }
-
         .tech-item {
-            background: var(--bg-dark);
+            background: rgba(10, 14, 39, 0.7);
             border: 1px solid var(--glass-border);
             border-radius: 8px;
-            padding: 1rem;
+            padding: 0.9rem;
             text-align: center;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--primary);
-            transition: all 0.3s;
+            transition: all 0.25s;
         }
-
         .tech-item:hover {
-            border-color: var(--primary);
-            box-shadow: 0 0 15px var(--primary-glow);
-            transform: scale(1.05);
+            border-color: rgba(0, 255, 136, 0.5);
+            box-shadow: 0 0 16px rgba(0, 255, 136, 0.12);
+            transform: translateY(-2px);
         }
-
-        /* Footer */
         footer {
             border-top: 1px solid var(--glass-border);
-            padding: 2rem 0;
+            padding: 2rem 0 2.5rem;
+            margin-top: 2rem;
             text-align: center;
             font-family: 'JetBrains Mono', monospace;
             color: var(--text-dim);
-            font-size: 0.9rem;
+            font-size: 0.88rem;
         }
-
         .social-links {
             display: flex;
             justify-content: center;
             gap: 1.5rem;
             margin-bottom: 1rem;
+            flex-wrap: wrap;
         }
-
-        .social-links a {
-            color: var(--primary);
-            text-decoration: none;
-            transition: all 0.3s;
-        }
-
-        .social-links a:hover {
-            color: var(--secondary);
-            text-shadow: 0 0 15px var(--primary-glow);
-        }
-
-        /* Responsive */
+        .social-links a { color: var(--primary); text-decoration: none; transition: all 0.25s; }
+        .social-links a:hover { color: var(--secondary); text-shadow: 0 0 14px var(--primary-glow); }
         @media (max-width: 768px) {
-            h1 {
-                font-size: 1.8rem;
-            }
-
-            .section-title {
-                font-size: 1.4rem;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .ascii-art {
-                font-size: 0.5rem;
-            }
+            .container { padding: 1.1rem; }
+            h1 { font-size: 1.9rem; }
+            .section-title { font-size: 1.35rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .ascii-art { font-size: 0.42rem; }
+            .terminal-content { padding: 0.25rem; }
+            .about-box { padding: 1.4rem; }
         }
+        @media (max-width: 420px) {
+            .ascii-art { display: none; }
+            .ascii-fallback { display: block; }
+        }
+        .ascii-fallback { display: none; font-family: 'JetBrains Mono', monospace; color: var(--secondary); font-size: 1.1rem; margin: 0.5rem 0 1.25rem; }
     </style>
 </head>
 <body>
     <div class="bg-animation">
         <div class="blob"></div>
         <div class="blob"></div>
-        <div class="grid-line horizontal" style="top: 30%; animation-delay: 0s;"></div>
-        <div class="grid-line horizontal" style="top: 70%; animation-delay: 4s;"></div>
-        <div class="grid-line vertical" style="left: 20%; animation-delay: 2s;"></div>
-        <div class="grid-line vertical" style="left: 80%; animation-delay: 6s;"></div>
+        <div class="blob"></div>
+        <div class="grid-line horizontal" style="top: 28%; animation-delay: 0s;"></div>
+        <div class="grid-line horizontal" style="top: 72%; animation-delay: 4s;"></div>
+        <div class="grid-line vertical" style="left: 18%; animation-delay: 2s;"></div>
+        <div class="grid-line vertical" style="left: 82%; animation-delay: 6s;"></div>
     </div>
 
     <div class="container">
@@ -451,203 +346,344 @@
  ╚██╗ ██╔╝██╔══╝  ██╔══██╗██║   ██║██║╚██╗██║██║╚██╗██║██╔══╝  
   ╚████╔╝ ███████╗██║  ██║╚██████╔╝██║ ╚████║██║ ╚████║███████╗
    ╚═══╝  ╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═══╝╚═╝  ╚═══╝╚══════╝</div>
-                    <p><span class="prompt">user@internet:~$</span> whoami</p>
+                    <div class="ascii-fallback">veronne2010</div>
+                    <p><span class="prompt">nicola@dev:~$</span> whoami</p>
                     <h1>veronne2010</h1>
-                    <p class="tagline">> Developer | Open Source | Problem Solver <span class="typing">_</span></p>
+                    <p class="tagline">&gt; student, developer, linux &amp; automation enthusiast <span class="typing">_</span></p>
+                    <div class="meta">
+                        <span><span class="dot"></span>Pisa, Italy</span>
+                        <span><span class="dot"></span>open source</span>
+                        <span><span class="dot"></span>Python / Shell / Web</span>
+                    </div>
                     <nav>
                         <a href="#projects">// projects</a>
-                        <a href="#wip">// wip</a>
+                        <a href="#more">// more</a>
                         <a href="#about">// about</a>
-                        <a href="https://github.com/Veronne2010" target="_blank">// github ↗</a>
-                        <a href="https://codeberg.org/Veronne2010" target="_blank">// codeberg ↗</a>
+                        <a href="https://github.com/veronne2010" target="_blank" rel="noopener noreferrer">// github ↗</a>
+                        <a href="https://codeberg.org/veronne2010" target="_blank" rel="noopener noreferrer">// codeberg ↗</a>
                     </nav>
                 </div>
             </div>
         </header>
-
         <section id="projects">
-            <h2 class="section-title">Published Projects</h2>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-note">I progetti che ritengo più interessanti.</p>
             <div class="projects-grid">
-                <a href="https://github.com/veronne2010/PythonCalculator" target="_blank" class="glass-card">
-                    <span class="status-badge">LIVE</span>
-                    <div class="card-header">
-                        <img src="https://cdn-icons-png.flaticon.com/128/10188/10188185.png" alt="Calculator" class="card-icon">
+                <a href="https://filesmcp.vercel.app" target="_blank" rel="noopener noreferrer" class="glass-card">
+                    <div class="card-top">
                         <div>
-                            <h2 class="card-title">PythonCalculator</h2>
+                            <h3 class="card-title">filesmcp</h3>
+                            <div class="card-lang">Python</div>
                         </div>
+                        <span class="status-badge live">LIVE</span>
                     </div>
-                    <p class="card-description">
-                        Una calcolatrice sviluppata in Python con interfaccia user-friendly e funzionalità avanzate per calcoli complessi.
-                    </p>
+                    <p class="card-description">Server MCP per esporre file generici via MCP, con UI web per upload, gestione e richieste file.</p>
                     <div class="card-tags">
-                        <span class="tag">Python</span>
-                        <span class="tag">GUI</span>
-                        <span class="tag">Math</span>
+                        <span class="tag">MCP</span>
+                        <span class="tag">FastAPI</span>
+                        <span class="tag">Web UI</span>
                     </div>
                 </a>
 
-                <a href="https://veronne2010.github.io/GuessTheNumber/" target="_blank" class="glass-card">
-                    <span class="status-badge">LIVE</span>
-                    <div class="card-header">
-                        <img src="https://veronne2010.github.io/GuessTheNumber/images/Guess%20the%20number.jpg" alt="Game" class="card-icon">
+                <a href="https://fit-mcp-mu.vercel.app" target="_blank" rel="noopener noreferrer" class="glass-card">
+                    <div class="card-top">
                         <div>
-                            <h2 class="card-title">Guess the Number</h2>
+                            <h3 class="card-title">fit-mcp</h3>
+                            <div class="card-lang">Python</div>
                         </div>
+                        <span class="status-badge live">LIVE</span>
                     </div>
-                    <p class="card-description">
-                        Gioco interattivo web-based realizzato con vanilla JavaScript, HTML5 e CSS3 moderno.
-                    </p>
+                    <p class="card-description">Connettore MCP per analizzare attività FIT e pianificare uscite sportive in base al meteo.</p>
                     <div class="card-tags">
-                        <span class="tag">JavaScript</span>
-                        <span class="tag">HTML/CSS</span>
-                        <span class="tag">Game</span>
+                        <span class="tag">MCP</span>
+                        <span class="tag">Sport</span>
+                        <span class="tag">Weather</span>
                     </div>
                 </a>
 
-                <a href="https://github.com/veronne2010/classeviva_linuxwebapp" target="_blank" class="glass-card">
-                    <span class="status-badge">LIVE</span>
-                    <div class="card-header">
-                        <img src="https://cdn-icons-png.flaticon.com/128/11055/11055396.png" alt="WebApp" class="card-icon">
+                <a href="https://github.com/veronne2010/libretto-fsl" target="_blank" rel="noopener noreferrer" class="glass-card">
+                    <div class="card-top">
                         <div>
-                            <h2 class="card-title">Classeviva Linux WebApp</h2>
+                            <h3 class="card-title">libretto-fsl</h3>
+                            <div class="card-lang">TypeScript</div>
                         </div>
+                        <span class="status-badge">NEW</span>
                     </div>
-                    <p class="card-description">
-                        Web App dedicata per Classeviva, ottimizzata per l'ambiente desktop KDE Plasma 6.
-                    </p>
+                    <p class="card-description">App per registrare in modo semplice ore di FSL e Orienteering fatte con la scuola.</p>
+                    <div class="card-tags">
+                        <span class="tag">TypeScript</span>
+                        <span class="tag">School</span>
+                        <span class="tag">App</span>
+                    </div>
+                </a>
+
+                <a href="https://github.com/veronne2010/classeviva_webapp" target="_blank" rel="noopener noreferrer" class="glass-card">
+                    <div class="card-top">
+                        <div>
+                            <h3 class="card-title">classeviva_webapp</h3>
+                            <div class="card-lang">Shell</div>
+                        </div>
+                        <span class="status-badge">PUBLIC</span>
+                    </div>
+                    <p class="card-description">Web app per ClasseViva, il registro elettronico usato nelle scuole italiane.</p>
                     <div class="card-tags">
                         <span class="tag">Linux</span>
-                        <span class="tag">KDE</span>
                         <span class="tag">WebApp</span>
+                        <span class="tag">School</span>
                     </div>
                 </a>
 
-                <a href="https://github.com/veronne2010/risolutore_cramer-python" target="_blank" class="glass-card">
-                    <span class="status-badge">LIVE</span>
-                    <div class="card-header">
-                        <img src="https://cdn-icons-png.flaticon.com/128/17242/17242426.png" alt="Math" class="card-icon">
+                <a href="https://veronne2010.github.io/risolvitoreWORDLE-IT/" target="_blank" rel="noopener noreferrer" class="glass-card">
+                    <div class="card-top">
                         <div>
-                            <h2 class="card-title">Risolutore Cramer</h2>
+                            <h3 class="card-title">risolvitoreWORDLE-IT</h3>
+                            <div class="card-lang">HTML / JS</div>
                         </div>
+                        <span class="status-badge live">LIVE</span>
                     </div>
-                    <p class="card-description">
-                        Tool Python per risolvere sistemi di equazioni lineari utilizzando il metodo di Cramer.
-                    </p>
-                    <div class="card-tags">
-                        <span class="tag">Python</span>
-                        <span class="tag">Math</span>
-                        <span class="tag">CLI</span>
-                    </div>
-                </a>
-
-                <a href="https://github.com/veronne2010/VMwareRemote" target="_blank" class="glass-card">
-                    <span class="status-badge">LIVE</span>
-                    <div class="card-header">
-                        <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="VM" class="card-icon">
-                        <div>
-                            <h2 class="card-title">VMware Remote</h2>
-                        </div>
-                    </div>
-                    <p class="card-description">
-                        Fork migliorato con interfaccia grafica rinnovata per gestione remota di macchine virtuali VMware.
-                    </p>
-                    <div class="card-tags">
-                        <span class="tag">Fork</span>
-                        <span class="tag">VMware</span>
-                        <span class="tag">UI</span>
-                    </div>
-                </a>
-                <a href="https://veronne2010.github.io/risolvitoreWORDLE-IT/" target="_blank" class="glass-card">
-                    <span class="status-badge">LIVE</span>
-                    <div class="card-header">
-                        <img src="https://github.com/pietroppeter/wordle-it/blob/master/images/parle_logo_144x144.png?raw=true" alt="Wordle" class="card-icon" style="border-radius: 50%;">
-                        <div>
-                            <h2 class="card-title">Risolutore WORDLE-IT</h2>
-                        </div>
-                    </div>
-                    <p class="card-description">
-                        Algoritmo intelligente per risolvere puzzle WORDLE in italiano con suggerimenti strategici.
-                    </p>
+                    <p class="card-description">Strumento web che suggerisce parole per risolvere più facilmente Wordle in italiano.</p>
                     <div class="card-tags">
                         <span class="tag">JavaScript</span>
-                        <span class="tag">Algorithm</span>
                         <span class="tag">Game</span>
+                        <span class="tag">Utility</span>
+                    </div>
+                </a>
+
+                <a href="https://github.com/veronne2010/word-tcpdf_converter" target="_blank" rel="noopener noreferrer" class="glass-card">
+                    <div class="card-top">
+                        <div>
+                            <h3 class="card-title">word-tcpdf_converter</h3>
+                            <div class="card-lang">HTML / JS</div>
+                        </div>
+                        <span class="status-badge">TOOL</span>
+                    </div>
+                    <p class="card-description">Tool web che converte file DOCX in template PHP per TCPDF, utile per automatizzare documenti.</p>
+                    <div class="card-tags">
+                        <span class="tag">DOCX</span>
+                        <span class="tag">PHP</span>
+                        <span class="tag">Utility</span>
+                    </div>
+                </a>
+
+                <a href="https://github.com/veronne2010/googleforms_answertotelegram" target="_blank" rel="noopener noreferrer" class="glass-card">
+                    <div class="card-top">
+                        <div>
+                            <h3 class="card-title">googleforms_answertotelegram</h3>
+                            <div class="card-lang">JavaScript</div>
+                        </div>
+                        <span class="status-badge">PUBLIC</span>
+                    </div>
+                    <p class="card-description">Google Apps Script che invia una notifica Telegram quando arriva una nuova risposta a un Google Form.</p>
+                    <div class="card-tags">
+                        <span class="tag">Apps Script</span>
+                        <span class="tag">Telegram</span>
+                        <span class="tag">Automation</span>
+                    </div>
+                </a>
+
+                <a href="https://github.com/veronne2010/LXCProxmoxCT_tunInstaller" target="_blank" rel="noopener noreferrer" class="glass-card">
+                    <div class="card-top">
+                        <div>
+                            <h3 class="card-title">LXCProxmoxCT_tunInstaller</h3>
+                            <div class="card-lang">Shell</div>
+                        </div>
+                        <span class="status-badge live">LIVE</span>
+                    </div>
+                    <p class="card-description">Tool per configurare rapidamente Tailscale dentro un container LXC su Proxmox.</p>
+                    <div class="card-tags">
+                        <span class="tag">Proxmox</span>
+                        <span class="tag">Tailscale</span>
+                        <span class="tag">Shell</span>
                     </div>
                 </a>
             </div>
         </section>
-
-        <section id="wip">
-            <h2 class="section-title">Work in Progress</h2>
+        <section id="more">
+            <h2 class="section-title">More Projects</h2>
+            <p class="section-note">Altri progetti interessanti dal mio GitHub.</p>
             <div class="projects-grid">
-                <a href="javascript:void(0)" class="glass-card">
-                    <span class="status-badge wip">DEV</span>
-                    <div class="card-header">
-                        <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="GRIP" class="card-icon">
+                <a href="https://github.com/veronne2010/gigadisco" target="_blank" rel="noopener noreferrer" class="glass-card">
+                    <div class="card-top">
                         <div>
-                            <h2 class="card-title">GRIP</h2>
+                            <h3 class="card-title">gigadisco</h3>
+                            <div class="card-lang">Kotlin</div>
                         </div>
+                        <span class="status-badge">REPO</span>
                     </div>
-                    <p class="card-description">
-                        Sistema avanzato per la gestione e l'aggiornamento facilitato delle cartelle cliniche.
-                    </p>
+                    <p class="card-description">Progetto Android/Kotlin sperimentale.</p>
                     <div class="card-tags">
-                        <span class="tag">In Development</span>
-                        <span class="tag">Medical</span>
+                        <span class="tag">Kotlin</span>
+                        <span class="tag">Android</span>
                     </div>
                 </a>
 
-                <a href="https://github.com/veronne2010/RSSPyTelegramBotChUpdater" target="_blank" class="glass-card">
-                    <span class="status-badge wip">BETA</span>
-                    <div class="card-header">
-                        <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="Bot" class="card-icon">
+                <a href="https://github.com/veronne2010/liceodini-app" target="_blank" rel="noopener noreferrer" class="glass-card">
+                    <div class="card-top">
                         <div>
-                            <h2 class="card-title">RSSPyTelegram<br/>BotChUpdater</h2>
+                            <h3 class="card-title">liceodini-app</h3>
+                            <div class="card-lang">JavaScript</div>
                         </div>
+                        <span class="status-badge">REPO</span>
                     </div>
-                    <p class="card-description">
-                        Bot Telegram automatico che monitora feed RSS e notifica i nuovi contenuti del tuo sito.
-                    </p>
+                    <p class="card-description">App web legata al contesto scolastico del Liceo Dini.</p>
+                    <div class="card-tags">
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Web App</span>
+                    </div>
+                </a>
+
+                <a href="https://crl-distribution.vercel.app" target="_blank" rel="noopener noreferrer" class="glass-card">
+                    <div class="card-top">
+                        <div>
+                            <h3 class="card-title">crl-distribution</h3>
+                            <div class="card-lang">Web</div>
+                        </div>
+                        <span class="status-badge live">LIVE</span>
+                    </div>
+                    <p class="card-description">Progetto web per distribuzione/gestione CRL, con deploy pubblico su Vercel.</p>
+                    <div class="card-tags">
+                        <span class="tag">Web</span>
+                        <span class="tag">Vercel</span>
+                    </div>
+                </a>
+
+                <a href="https://github.com/veronne2010/RSSPyTelegramBotChUpdater" target="_blank" rel="noopener noreferrer" class="glass-card">
+                    <div class="card-top">
+                        <div>
+                            <h3 class="card-title">RSSPyTelegramBotChUpdater</h3>
+                            <div class="card-lang">Python</div>
+                        </div>
+                        <span class="status-badge">REPO</span>
+                    </div>
+                    <p class="card-description">Bot Telegram in Python che monitora feed RSS e pubblica aggiornamenti su un canale.</p>
                     <div class="card-tags">
                         <span class="tag">Python</span>
-                        <span class="tag">Telegram</span>
                         <span class="tag">RSS</span>
+                        <span class="tag">Telegram</span>
+                    </div>
+                </a>
+
+                <a href="https://github.com/veronne2010/PHPLicencer" target="_blank" rel="noopener noreferrer" class="glass-card">
+                    <div class="card-top">
+                        <div>
+                            <h3 class="card-title">PHPLicencer</h3>
+                            <div class="card-lang">PHP</div>
+                        </div>
+                        <span class="status-badge">REPO</span>
+                    </div>
+                    <p class="card-description">Libreria PHP per verificare la validità di una licenza attiva.</p>
+                    <div class="card-tags">
+                        <span class="tag">PHP</span>
+                        <span class="tag">Library</span>
+                    </div>
+                </a>
+
+                <a href="https://github.com/veronne2010/AutoSSH-Tools" target="_blank" rel="noopener noreferrer" class="glass-card">
+                    <div class="card-top">
+                        <div>
+                            <h3 class="card-title">AutoSSH-Tools</h3>
+                            <div class="card-lang">Shell</div>
+                        </div>
+                        <span class="status-badge">REPO</span>
+                    </div>
+                    <p class="card-description">Strumenti per creare velocemente comandi e workflow di connessione OpenSSH.</p>
+                    <div class="card-tags">
+                        <span class="tag">SSH</span>
+                        <span class="tag">Shell</span>
+                        <span class="tag">Automation</span>
+                    </div>
+                </a>
+
+                <a href="https://github.com/veronne2010/casual_class-places" target="_blank" rel="noopener noreferrer" class="glass-card">
+                    <div class="card-top">
+                        <div>
+                            <h3 class="card-title">casual_class-places</h3>
+                            <div class="card-lang">Python</div>
+                        </div>
+                        <span class="status-badge">REPO</span>
+                    </div>
+                    <p class="card-description">Utility per generare rapidamente disposizioni casuali dei posti in classe.</p>
+                    <div class="card-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Utility</span>
+                    </div>
+                </a>
+
+                <a href="https://github.com/veronne2010/is-a.dev_compiler" target="_blank" rel="noopener noreferrer" class="glass-card">
+                    <div class="card-top">
+                        <div>
+                            <h3 class="card-title">is-a.dev_compiler</h3>
+                            <div class="card-lang">HTML</div>
+                        </div>
+                        <span class="status-badge">TOOL</span>
+                    </div>
+                    <p class="card-description">Tool web per compilare e generare richieste JSON per domini is-a.dev.</p>
+                    <div class="card-tags">
+                        <span class="tag">Web</span>
+                        <span class="tag">DNS</span>
+                        <span class="tag">Utility</span>
+                    </div>
+                </a>
+
+                <a href="https://veronne2010.github.io/fisica/" target="_blank" rel="noopener noreferrer" class="glass-card">
+                    <div class="card-top">
+                        <div>
+                            <h3 class="card-title">fisica</h3>
+                            <div class="card-lang">Web</div>
+                        </div>
+                        <span class="status-badge live">LIVE</span>
+                    </div>
+                    <p class="card-description">Raccolta di lezioni e problemi di fisica pubblicata come sito web.</p>
+                    <div class="card-tags">
+                        <span class="tag">School</span>
+                        <span class="tag">Physics</span>
+                        <span class="tag">Web</span>
+                    </div>
+                </a>
+
+                <a href="https://veronne2010.github.io/GuessTheNumber/" target="_blank" rel="noopener noreferrer" class="glass-card">
+                    <div class="card-top">
+                        <div>
+                            <h3 class="card-title">GuessTheNumber</h3>
+                            <div class="card-lang">HTML</div>
+                        </div>
+                        <span class="status-badge live">PLAY</span>
+                    </div>
+                    <p class="card-description">Gioco web "indovina il numero" realizzato con HTML, CSS e JavaScript.</p>
+                    <div class="card-tags">
+                        <span class="tag">Game</span>
+                        <span class="tag">Web</span>
                     </div>
                 </a>
             </div>
         </section>
-
         <section id="about">
             <h2 class="section-title">About</h2>
             <div class="about-box">
-                <p>
-                    <span class="prompt">></span> Studente appassionato di tecnologie open source, automazione e linux. 
-                    Creo soluzioni pratiche a problemi reali, con focus su usabilità e performance.
-                </p>
-                <p>
-                    <span class="prompt">></span> Sviluppo cross-platform, scripting. Contribuisco alla community open source.
-                </p>
+                <p><span class="prompt">&gt;</span> Sono Nicola (veronne2010), studente in Italia con passione per Linux, automazione e software open source.</p>
+                <p><span class="prompt">&gt;</span> Mi piace costruire strumenti pratici: utility da riga di comando, piccole web app, integrazioni MCP e automazioni che semplificano attività reali.</p>
+                <p><span class="prompt">&gt;</span> Puoi trovare tutti i repository pubblici sul mio profilo GitHub.</p>
                 <div class="tech-grid">
                     <div class="tech-item">Python</div>
+                    <div class="tech-item">Shell</div>
+                    <div class="tech-item">Linux</div>
                     <div class="tech-item">JavaScript</div>
                     <div class="tech-item">HTML/CSS</div>
-                    <div class="tech-item">Bash</div>
-                    <div class="tech-item">Linux</div>
-                    <div class="tech-item">KDE Plasma</div>
                     <div class="tech-item">Git</div>
-                    <div class="tech-item">SSH</div>
+                    <div class="tech-item">Automation</div>
+                    <div class="tech-item">MCP</div>
                 </div>
             </div>
         </section>
 
         <footer>
             <div class="social-links">
-                <a href="https://github.com/Veronne2010" target="_blank">[github]</a>
-                <a href="https://codeberg.org/veronne2010" target="_blank">[codeberg]</a>
-                <a href="mailto:github.veronne2010@~gmail.com">[email]</a>
+                <a href="https://github.com/veronne2010" target="_blank" rel="noopener noreferrer">[github]</a>
+                <a href="https://codeberg.org/veronne2010" target="_blank" rel="noopener noreferrer">[codeberg]</a>
+                <a href="https://veronne2010.is-a.dev" target="_blank" rel="noopener noreferrer">[website]</a>
             </div>
-            <p>veronne2010@github ~$ █</p>
-            <p style="margin-top: 0.5rem; opacity: 0.6;">© 2025 // Open Source Projects</p>
+            <p><span class="prompt">nicola@dev:~$</span> echo "build something useful"</p>
+            <p style="margin-top: 0.6rem; opacity: 0.7;">© 2026 veronne2010 // open source projects</p>
         </footer>
     </div>
 </body>
