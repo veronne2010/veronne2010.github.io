@@ -108,6 +108,14 @@
       line-height: 1.9;
       color: var(--muted);
     }
+    .greeting {
+      display: block;
+      margin-bottom: 12px;
+      color: #f2ead8;
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.35rem;
+      font-style: italic;
+    }
     .divider {
       width: 80px;
       height: 1px;
@@ -204,33 +212,62 @@
     <span class="flake" style="left:88%; animation-duration:18s; animation-delay:1.5s; font-size:0.9rem;">❅</span>
     <span class="flake" style="left:94%; animation-duration:15s; animation-delay:10s;  font-size:0.7rem;">❄</span>
   </div>
-
   <main class="card">
     <div class="corner tl"></div>
     <div class="corner tr"></div>
     <div class="corner bl"></div>
     <div class="corner br"></div>
 
-    <p class="topline">Un piccolo messaggio</p>
+    <p class="topline" id="topline">Un piccolo messaggio</p>
     <div class="tree" aria-hidden="true">🎄</div>
     <h1>Buon <em>Natale</em></h1>
-    <p class="message">
+    <p class="message" id="message">
       Che sia un momento di pace, di calma e di cose belle.
       Un augurio sincero di serenità, tempo di qualità e nuove idee per l'anno che arriva.
     </p>
 
     <div class="divider"></div>
-
     <div class="wishes">
       <span><span class="dot"></span>Serenità</span>
       <span><span class="dot"></span>Tempo per ciò che conta</span>
       <span><span class="dot"></span>Buone idee</span>
     </div>
 
-    <p class="signature">— <a href="https://github.com/veronne2010" target="_blank" rel="noopener noreferrer">veronne2010</a></p>
+    <p class="signature" id="signature">— <a href="https://github.com/veronne2010" target="_blank" rel="noopener noreferrer">veronne2010</a></p>
     <p class="date">Dicembre 2026</p>
 
     <a class="home-link" href="../">← Torna al sito</a>
   </main>
+
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const rawName = (params.get('name') || '').trim();
+      const rawGender = (params.get('gender') || '').trim().toLowerCase();
+      const rawFrom = (params.get('from') || '').trim();
+
+      const capitalizeWords = (value) => value
+        .toLocaleLowerCase('it-IT')
+        .replace(/(^|[\s'-])(\p{L})/gu, (match, separator, letter) =>
+          separator + letter.toLocaleUpperCase('it-IT')
+        );
+
+      const name = capitalizeWords(rawName);
+      const gender = rawGender;
+      const signature = document.getElementById('signature');
+
+      if (name) {
+        const greeting = document.createElement('em');
+        greeting.className = 'greeting';
+        const salutation = ['f', 'female', 'femmina'].includes(gender) ? 'Cara' : 'Caro';
+        greeting.textContent = `${salutation} ${name}`;
+        document.getElementById('message').prepend(greeting);
+      }
+
+      if (rawFrom) {
+        signature.textContent = `— ${rawFrom}`;
+      }
+    })();
+  </script>
 </body>
 </html>
